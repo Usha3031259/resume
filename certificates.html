@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications</title>
+    
+    <style>
+        /* -----------------------------------------------------
+           GLOBAL RESET & BASE SETTINGS
+        ----------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f7fbfc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* -----------------------------------------------------
+           TOP NAVIGATION BAR
+        ----------------------------------------------------- */
+        .top-nav {
+            background: #dff3f4;
+            border-bottom: 1px solid #c4e6e7;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: navy;
+        }
+
+        .nav-right a {
+            margin-right: 18px;
+            text-decoration: none;
+            font-weight: 500;
+            color: navy;
+        }
+
+        .nav-right a:hover {
+            color: navy;
+        }
+
+        .nav-btn {
+            background: navy;
+            color: white;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn.outline {
+            background: transparent;
+            color: navy;
+            border: 2px solid navy;
+        }
+
+        .nav-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* -----------------------------------------------------
+           CERTIFICATION BOX
+        ----------------------------------------------------- */
+        .box {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #dceeee;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        #certifications h2 {
+            font-size: 1.5rem;
+            color: navy;
+            margin-bottom: 15px;
+        }
+
+        .cert-entry {
+            margin-bottom: 12px;
+            line-height: 1.4rem;
+        }
+
+        .cert-entry span {
+            color: navy;
+            font-size: 0.9rem;
+        }
+
+        /* -----------------------------------------------------
+           DARK MODE THEME
+        ----------------------------------------------------- */
+        body.dark-mode {
+            background: #a8e6cf;
+            color: #034640;
+        }
+
+        body.dark-mode .box {
+            background: #d0f0d6;
+            border-color: #a8d8b5;
+        }
+
+        body.dark-mode #certifications h2,
+        body.dark-mode .cert-entry span {
+            color: #034640;
+        }
+
+        body.dark-mode .top-nav {
+            background: #88d8b0;
+            border-bottom-color: #6ec29b;
+        }
+
+        body.dark-mode .nav-title,
+        body.dark-mode .nav-right a {
+            color: #034640 !important;
+        }
+
+        body.dark-mode .nav-btn {
+            background: #38b48b;
+            color: white;
+        }
+
+        body.dark-mode .nav-btn.outline {
+            border-color: #ffffff;
+            color: #ffffff !important;
+            background: transparent;
+        }
+
+        /* -----------------------------------------------------
+           RESPONSIVE
+        ----------------------------------------------------- */
+        @media (max-width: 820px) {
+            .nav-right {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= TOP NAVIGATION BAR ================= -->
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <span class="nav-title">My Resume</span>
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certificates.html">Certifications</a>
+      <a href="personal.html">Personal Details</a>
+
+      <button id="themeToggle" class="nav-btn">Toggle Theme</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="box" id="certifications">
+  <h2>Certifications</h2>
+  <div id="cert-list">Loading certifications...</div>
+</section>
+
+<script>
+  // ----------------- THEME TOGGLE -----------------
+  const themeToggle = document.getElementById("themeToggle");
+
+  // Load saved theme on page load
+  if(localStorage.getItem('dark-mode') === 'true'){
+      document.body.classList.add('dark-mode');
+  }
+
+  themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+  });
+
+  // ----------------- FETCH CERTIFICATIONS -----------------
+  fetch("certificates.json")
+    .then(response => response.json())
+    .then(data => {
+      const certContainer = document.getElementById("cert-list");
+      certContainer.innerHTML = ""; // Clear loading text
+
+      data.forEach(cert => {
+        const div = document.createElement("div");
+        div.className = "cert-entry";
+        div.innerHTML = `
+          <p><strong>${cert.title}</strong><br>
+          <span>${cert.issuer} — ${cert.year}</span></p>
+        `;
+        certContainer.appendChild(div);
+      });
+    })
+    .catch(error => {
+      document.getElementById("cert-list").textContent = "Error loading certifications.";
+      console.error(error);
+    });
+</script>
+
+</body>
+</html>

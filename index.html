@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USHA B – Resume</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* GLOBAL RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f2f6ff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    .top-nav {
+      background: #0a1a4f;
+      padding: 12px 0;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      width: 90%;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .nav-right a {
+      color: white;
+      margin-right: 18px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-btn {
+      padding: 6px 16px;
+      border: none;
+      background: #fff;
+      color: #0a1a4f;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    .nav-btn.outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    /* HEADER SECTION — OPTION B */
+    .header-card {
+      width: 90%;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      border-top: 6px solid #0a1a4f;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    /* Square Photo */
+    .photo {
+      width: 180px;
+      height: 250px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 4px solid #0a1a4f;
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0a1a4f;
+      margin-bottom: 5px;
+    }
+
+    .designation {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .contact-details p {
+      margin-bottom: 6px;
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      width: 90%;
+      margin: 20px auto 50px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border-left: 6px solid #0a1a4f;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      color: #0a1a4f;
+      margin-bottom: 12px;
+    }
+
+    .list li {
+      margin-bottom: 10px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .skills-grid li {
+      background: #0a1a4f;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* DARK MODE */
+    .light-mode {
+      background: #0d0d0d;
+      color: white;
+    }
+
+    .light-mode .card,
+    .light-mode .header-card {
+      background: #161616;
+      border-color: #8397ff;
+    }
+
+    .light-mode .skills-grid li {
+      background: #8397ff;
+    }
+
+    .light-mode .nav-btn {
+      background: #8397ff;
+      color: #000;
+    }
+  </style>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+<!-- ================= TOP NAVIGATION BAR ================= -->
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <span class="nav-title">My Resume</span>
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certificates.html">Certifications</a>
+      <a href="personal.html">Personal Details</a>
+
+      <button id="themeToggle" class="nav-btn">Toggle Theme</button>
+      <button id="downloadBtn" class="nav-btn outline">Download PDF</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HEADER CARD (NEW LAYOUT) ================= -->
+<header class="header-card">
+
+  <img src="assets/img/uprofile.jpg" alt="Profile Photo" class="photo">
+
+  <div class="header-info">
+    <h1 class="name">USHA B</h1>
+    <h3 class="designation">Computer Science & Engineering Student</h3>
+
+    <div class="contact-details">
+      <p><strong>Address:</strong> 1st Cross, AECS Layout, Bengaluru – 560037</p>
+
+      <p><strong>Email:</strong>
+        <a href="mailto:usb23cs@cmrit.ac.in">usb23cs@cmrit.ac.in</a> /
+        <a href="mailto:ushab3104@gmail.com">ushab3104@gmail.com</a>
+      </p>
+
+      <p><strong>Phone:</strong>
+        <a href="tel:9148191730">+91 9148191730</a>
+      </p>
+
+      <p><strong>LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/usha-b-167763355" target="_blank">
+          linkedin.com/in/usha-b-167763355
+        </a>
+      </p>
+
+      <p><strong>GitHub:</strong>
+        <a href="https://github.com/Usha3031259" target="_blank">github.com/Usha3031259</a>
+      </p>
+
+      <p><strong>LeetCode:</strong>
+        <a href="https://leetcode.com/u/usha31/" target="_blank">leetcode.com/u/usha31</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MAIN CONTENT (UNCHANGED) ================= -->
+<main class="content">
+
+  <!-- CAREER OBJECTIVE -->
+  <section class="card">
+    <h2>Career Objective</h2>
+    <p style="text-align: justify;">
+      A Pre-final year Computer Science and Engineering student, currently skilling up in 
+      programming, databases, MERN stack, and AI/ML. Seeking an opportunity as a Software Developer /
+      Backend Engineer to apply my growing expertise in problem-solving and solution-building.
+      Eager to contribute to impactful projects while enhancing my technical expertise in a dynamic environment.
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="card">
+    <h2>Education</h2>
+    <ul class="list">
+      <li><strong>B.E. CSE</strong> – CMR Institute of Technology, Bengaluru  
+      <br>CGPA: 8.74 (2027 – Pursuing)</li>
+
+      <li><strong>PUC Science</strong> – Sri Vidya Bharathi Ind PU College, Shimoga  
+      <br>Percentage: 94% (2023)</li>
+
+      <li><strong>10th (CBSE)</strong> – Jawahar Navodaya Vidyalaya, Gajanur  
+      <br>84.8% (2021)</li>
+    </ul>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
+  <section class="card">
+    <h2>Technical Skills</h2>
+    <ul class="skills-grid">
+      <li>C</li>
+      <li>Java</li>
+      <li>React.js</li>
+      <li>HTML, CSS, JavaScript</li>
+      <li>PHP</li>
+      <li>MySQL</li>
+      <li>XAMPP</li>
+      <li>VS Code</li>
+      <li>Eclipse</li>
+      <li>Ubuntu & Windows</li>
+    </ul>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="card">
+    <h2>Projects</h2>
+
+    <div class="project">
+      <h3>Real-time Collaborative Document Platform</h3>
+      <ul>
+        <li>Developed using Next.js & React with real-time multi-user editing.</li>
+        <li>Designed database schema with entities: Users, Data, Analytics, Domain, Security, Code, API.</li>
+        <li>Created a centralized dashboard and user-friendly collaboration UI.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <h3>Fit-Focus Mobile App</h3>
+      <ul>
+        <li>Workout discovery & women's health tracking platform.</li>
+        <li>Built using PHP, MySQL, XAMPP for menstrual & injury tracking.</li>
+        <li>Integrated backend with frontend using JSON, HTML, CSS, JS.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <h3>Shopping Cart System</h3>
+      <ul>
+        <li>Developed a personalized workout & health suggestion system.</li>
+        <li>Backend developed in Python + MySQL.</li>
+        <li>Interactive UI using JSON, HTML, CSS, JavaScript.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CO-CURRICULAR -->
+  <section class="card">
+    <h2>Co-Curricular & Extra-Curricular</h2>
+    <ul class="list">
+      <li>Completed "Java Beginner to Master" & “Complete Python Developer” (Udemy).</li>
+      <li>Python Internship + Course from Rinex Organisation.</li>
+      <li>Participated in GCEM Hacks 2k25, SIH Hackathon, Yugma Techfest 1.0.</li>
+      <li>Attended seminars on Skilling Up & Startup culture.</li>
+      <li>Active NSS Member – participated in VTU sustainability initiatives.</li>
+      <li>Crew volunteer at Cultura.</li>
+    </ul>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="card">
+    <h2>Awards & Achievements</h2>
+    <p>Black belt holder in Karate.</p>
+  </section>
+
+  <!-- PERSONAL DETAILS -->
+  <section class="card">
+    <h2>Personal Details</h2>
+    <ul class="list">
+      <li><strong>Date of Birth:</strong> 31/01/2005</li>
+      <li><strong>Gender:</strong> Female</li>
+      <li><strong>Nationality:</strong> Indian</li>
+      <li><strong>Address:</strong> 20th Cross, Vinayaka Nagar, Shikaripura, Shimoga – 577427</li>
+      <li><strong>Languages:</strong> English, Kannada, Hindi</li>
+      <li><strong>Hobbies:</strong> Reading novels, dancing</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ================= THEME + DOWNLOAD JS ================= -->
+<script>
+  // THEME TOGGLE
+  $("#themeToggle").click(function () {
+      $("body").toggleClass("light-mode");
+  });
+
+  // DOWNLOAD PDF
+  $("#downloadBtn").click(function () {
+      window.print();
+  });
+</script>
+
+</body>
+</html>

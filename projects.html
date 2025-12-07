@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+
+    <style>
+/* -----------------------------------------------------
+   GLOBAL RESET & BASE SETTINGS
+----------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f7fbfc;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* -----------------------------------------------------
+   TOP NAVIGATION BAR
+----------------------------------------------------- */
+.top-nav {
+    background: #dff3f4;
+    border-bottom: 1px solid #c4e6e7;
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color:navy;
+}
+
+.nav-right a {
+    margin-right: 18px;
+    text-decoration: none;
+    font-weight: 500;
+    color: navy;
+}
+
+.nav-right a:hover {
+    color: navy;
+}
+
+.nav-btn {
+    background: navy;
+    color: white;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 6px;
+    font-size: 0.9rem;
+}
+
+.nav-btn.outline {
+    background: transparent;
+    color: navy;
+    border: 2px solid navy;
+}
+
+.nav-btn:hover {
+    opacity: 0.85;
+}
+
+/* FIX — Make outline button text visible in dark mode */
+body.dark-mode .nav-btn.outline {
+    border-color: #ffffff;
+    color: #ffffff !important;
+    background: transparent;
+}
+
+/* -----------------------------------------------------
+   PROJECT CONTAINER
+----------------------------------------------------- */
+.project-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.project {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #dceeee;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.project h3 {
+    font-size: 1.4rem;
+    color: navy;
+    margin-bottom: 10px;
+}
+
+.project-list {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+.project-list li {
+    margin-bottom: 6px;
+    line-height: 1.4rem;
+}
+
+/* -----------------------------------------------------
+   DARK MODE THEME
+----------------------------------------------------- */
+body.dark-mode {
+    background: #a8e6cf;
+    color: navy;
+}
+
+body.dark-mode .project {
+    background: #d0f0d6;
+    border-color: #a8d8b5;
+}
+
+/* NAV BAR DARK MODE */
+body.dark-mode .top-nav {
+    background: #88d8b0;
+    border-bottom-color: #6ec29b;
+}
+
+body.dark-mode .nav-title,
+body.dark-mode .nav-right a {
+    color: #034640 !important;
+}
+
+/* NAV BUTTONS DARK MODE */
+body.dark-mode .nav-btn {
+    background: #38b48b;
+    color: white;
+}
+
+/* -----------------------------------------------------
+   RESPONSIVE
+----------------------------------------------------- */
+@media (max-width: 820px) {
+    .nav-right {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- ================= TOP NAVIGATION BAR ================= -->
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <span class="nav-title">My Resume</span>
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certificates.html">Certifications</a>
+      <a href="personal.html">Personal Details</a>
+
+      <button id="themeToggle" class="nav-btn">Toggle Theme</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= PROJECTS ================= -->
+<div class="project-container">
+
+  <div class="project">
+    <h3>E-Learning Platform</h3>
+    <ul class="project-list">
+      <li>Web-based e-learning platform with responsive UI</li>
+      <li>Form validation for secure and accurate input</li>
+      <li>JavaScript DOM manipulation for interactive features</li>
+      <li>Firebase for the backend</li>
+      <li>Modular code structure for readability & maintainability</li>
+      <li>Version control: GitHub</li>
+     
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>Collaborative Document Platform</h3>
+    <ul class="project-list">
+      <li>Real-time Collaborative Document Platform</li>
+      <li>Designed database schema with entities: Users, Data, Analytics, Domain, Security, Code, API.</li>
+      <li>Asynchronous JavaScript for smooth UX</li>
+      <li>Created a centralized dashboard and user-friendly collaboration UI.</li>
+      <li>Developed using React.js & React with real-time multi-user editing</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>Fitness Tracker App</h3>
+    <ul class="project-list">
+      <li>Tracks workouts and user health progress</li>
+      <li>Tech Stack: React, Node.js, Express.js</li>
+      <li>Hosted: GitHub</li>
+      <li>Deploy: Netlify</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>Shopping Cart System</h3>
+    <ul class="project-list">
+      <li>Backend developed in Python + MySQL.</li>
+      <li>Interactive UI using JSON, HTML, CSS, JavaScript.</li>
+      <li>Developed a personalized workout & health suggestion system.</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+// ----------------- THEME TOGGLE -----------------
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+});
+</script>
+
+</body>
+</html>
